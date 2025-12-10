@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vinegar Food Restaurant — The Serving Plates</title>
+  <link rel="icon" href="pic&video/logo.png">
+  <meta name="description" content="Vinegar Food Restaurant — delicious rotating menus, catering and recipes." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+   
+
+    #ftype {
+      background-color: #070707;
+      color: #eee;
+    }
+
+    #oType {
+      background-color: #070707;
+      color: #eee;
+    }
+
+    :root {
+      --bg: #0b0b0c;
+      --card: #111214;
+      --muted: #9ca3a8;
+      --accent: #d4af37;
+      /* gold-like */
+      --accent-2: #c89f2f;
+      --glass: rgba(255, 255, 255, 0.03);
+      --radius: 14px;
+      --container: 1100px;
+      --max-width: 1200px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg) 0%, #070707 100%);
+      color: #eee;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+      scroll-behavior: smooth;
+    }
+
+    /* container */
+    .wrap {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 28px;
+    }
+    
+
+    header {
+      position:sticky;
+      top: 0px;
+      z-index: 60;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(7, 7, 7, 0.72), rgba(7, 7, 7, 0.4));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      padding: 10px 24px;
+      margin-bottom: 18px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      max-width: var(--container);
+      margin: 0 auto;
+
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #111;
+      font-size: 18px;
+      box-shadow: 0 6px 18px rgba(200, 160, 40, 0.12), inset 0 -6px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #111;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      box-shadow: 0 6px 18px rgba(200, 160, 40, 0.08);
+      
+    }
+
+    .spacer {
+      flex: 1
+    }
+
+    /* hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 28px;
+      align-items: center;
+      max-width: var(--container);
+      margin: 0 auto 30px;
+      padding: 36px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .hero-left h1 {
+      margin: 0 0 12px 0;
+      font-size: 36px;
+      letter-spacing: -0.6px;
+    }
+
+    .sub {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #111;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.12);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(212, 175, 55, 0.12);
+    }
+
+    .hero-right {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(0deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.18)),
+        url('https://images.squarespace-cdn.com/content/v1/55b17398e4b0b4dd98fc80af/1635270664426-Q7DC12WVDY0TMCUQZFOH/08+copy.jpg?format=1000w');
+      box-shadow: 0 11px 40px rgba(255, 245, 210, 0.6);
+    }
+
+    .hero-right::after {
+      content: "72 rotating menus — 240,000 delicacies";
+      position: absolute;
+      left: 18px;
+      bottom: 14px;
+      color: #fff;
+      padding: 8px 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      font-size: 13px;
+
+    }
+
+    /* sections */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+
+
+
+    }
+
+    /* menu grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      
+
+    }
+
+
+    .menu-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      
+    }
+
+    .dish-thumb {
+      width: 96px;
+      height: 96px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .dish-meta h4 {
+      margin: 0 0 6px 0;
+      font-size: 16px
+    }
+
+    .dish-meta p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--accent);
+      margin-left: auto;
+      font-size: 14px
+    }
+
+    /* gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      display: block;
+      transition: transform .28s ease
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.04)
+    }
+
+    /* awards */
+    .awards {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap
+    }
+
+    .award {
+      min-width: 200px;
+      padding: 14px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+      border: 1px solid rgba(255, 255, 255, 0.02)
+    }
+
+    /* forms */
+    form {
+      display: grid;
+      gap: 12px
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 12px;
+      border-radius: 10px;
+      color: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical
+    }
+
+    .row {
+      display: flex;
+      gap: 12px
+    }
+
+    .row .col {
+      flex: 1
+    }
+
+    footer {
+      margin-top: 28px;
+      padding: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* mobile */
+    @media (max-width:980px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .hero {
+        grid-template-columns: 1fr
+      }
+
+      .hero-right {
+        order: -1
+      }
+
+      nav ul {
+        display: none
+        
+      }
+
+      .nav {
+        gap: 10px
+      }
+
+      .mobile-nav {
+        display: flex;
+        gap: 8px;
+        margin-left: auto
+        
+      }
+
+      .brand {
+        gap: 8px
+      }
+    }
+
+    @media (max-width:620px) {
+      .menu-grid {
+        grid-template-columns: 1fr
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .hero-left h1 {
+        font-size: 26px
+      }
+
+      .hero {
+        padding: 18px
+      }
+
+      .wrap {
+        padding: 16px
+      }
+    }
+
+    /* small UI effects */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all .6s cubic-bezier(.2, .9, .2, 1)
+    }
+
+    .in-view {
+      opacity: 1;
+      transform: none
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      font-weight: 600;
+      color: var(--muted)
+    }
+
+    /* lightbox modal & contact modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+    }
+
+    .modal {
+      width: min(920px, 95%);
+      max-height: 90vh;
+      overflow: auto;
+      border-radius: 12px;
+      padding: 18px;
+      background: linear-gradient(180deg, #0e0e0f, #0b0b0c);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .modal.show {
+      display: flex
+    }
+
+    .modal .close {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      float: right
+    }
+
+    /* small helpers */
+    .text-right {
+      text-align: right
+    }
+
+    .center {
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #111;
+      font-weight: 700
+    }
+
+    .logo img {
+      max-width: 60px;
+      /* Adjust size as needed */
+      height: 60px;
+      /* Maintain aspect ratio */
+      border-radius: 50%;
+      /* makes it a circle */
+      object-fit: cover;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+
+    <div class="nav wrap" role="navigation" aria-label="Main Navigation">
+      <a href="#home" class="brand" onclick="scrollToSection(event,'home')">
+        <div class="logo" aria-hidden="true">
+          <img src="pic&video/logo.png" alt="Vinegar Food Logo" />
+        </div>
+        <div>
+     
+          <div class="small">The Serving Plates</div>
+        </div>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul id="menuLinks">
+          <li><a href="#home" class="navlink active" onclick="scrollToSection(event,'home')">Home</a></li>
+          <li><a href="#about" class="navlink" onclick="scrollToSection(event,'about')">About</a></li>
+          <li><a href="#menu" class="navlink" onclick="scrollToSection(event,'menu')">Meals</a></li>
+          <li><a href="#gallery" class="navlink" onclick="scrollToSection(event,'gallery')">Gallery</a></li>
+          <li><a href="#awards" class="navlink" onclick="scrollToSection(event,'awards')">Awards</a></li>
+          <li><a href="#catering" class="navlink" onclick="scrollToSection(event,'catering')">Catering</a></li>
+          <li><a href="#recipe" class="navlink" onclick="scrollToSection(event,'recipe')">Recipe</a></li>
+          <li><a href="#contact" class="navlink" onclick="scrollToSection(event,'contact')">Contact</a></li>
+          <li><a href="#feedback" class="navlink" onclick="scrollToSection(event,'feedback')">Feedback</a></li>
+        </ul>
+      </nav>
+
+      <div class="spacer" aria-hidden="true"></div>
+
+      <div class="mobile-nav">
+        <button class="btn secondary" onclick="openOrderModal()">Order Now</button>
+      </div>
+      
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero" aria-label="Home hero section">
+      <div class="hero-left">
+        <div class="pill">Since 2010 • Lahore & Karachi</div>
+        <h1>Vinegar Food — “Good Food, Great Moments.”</h1>
+        <p class="sub">From regular meals to gourmet desserts — 72 rotating menus and hundreds of delicacies. Experience
+          seasonal recipes, curated by our chefs.</p>
+
+        <div class="hero-cta">
+          <button class="btn" onclick="openOrderModal()">Order Now</button>
+          <a class="btn secondary" href="#menu" onclick="scrollToSection(event,'menu')">Explore Menu</a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:13px">
+          <strong>Mon to Sun:</strong> 4:00p.m. — 2:00a.m. &nbsp; • &nbsp; Free delivery on orders above PKR 1,500
+        </div>
+      </div>
+
+
+      <div class="card" style="width: 300px; overflow: hidden; border-radius: 20px;">
+        <video class="card-img-top" controls autoplay loop muted style="width: 100%; height: 350px; 
+                       object-fit: contain; 
+                       background: #333333; 
+                       border-radius: 30px;">
+
+          <source src="pic&video/video.mp4" type="video/mp4">
+        </video>
+      </div>
+      </div>
+      <!-- decorative -->
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- About -->
+      <section id="about" class="fade-in" aria-labelledby="aboutTitle">
+        <div class="section-head">
+          <h2 id="aboutTitle">About Us</h2>
+          <div class="muted">Who we are</div>
+        </div>
+
+        <div class="card" style="display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:center;">
+          <div>
+            <p class="muted" style="margin-top:0">
+              At <em>Vinegar Food Restaurant</em>, we take pride in delivering a refined dining experience where flavor,
+              quality,
+              and hospitality come together. Our chefs craft each dish with fresh, carefully selected ingredients to
+              ensure authenticity and excellence. With a warm atmosphere and dedicated staff, we strive to make every
+              visit memorable. Whether for casual dining or special occasions, we promise great taste and outstanding
+              service.
+            </p>
+
+
+            <ul style="margin-top:12px;color:var(--muted);line-height:1.6">
+
+
+              <li> Fresh, high-quality ingredients in every dish.</li>
+              <li> Friendly, attentive, and professional service.</li>
+              <li> A unique blend of traditional and modern flavors.</li>
+            </ul>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="badge center">Special Chef's: Zakir Qureshi</div>
+            <div class="small muted">Sourcing: locally grown produce & responsibly raised meats.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu -->
+      <section id="menu" class="fade-in" aria-labelledby="menuTitle">
+        <div class="section-head">
+          <h2 id="menuTitle">Meals</h2>
+          <!-- <div class="muted">Regular • Lunch • Snacks • Dessert • Beverages</div> -->
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+          <button class="pill" onclick="filterMenu('all')">All</button>
+          <button class="pill" onclick="filterMenu('regular')">Regular</button>
+          <button class="pill" onclick="filterMenu('lunch')">Lunch</button>
+          <button class="pill" onclick="filterMenu('snacks')">Snacks</button>
+          <button class="pill" onclick="filterMenu('dessert')">Dessert</button>
+          <button class="pill" onclick="filterMenu('beverages')">Beverages</button>
+        </div>
+
+        <div id="menuGrid" class="menu-grid">
+          <!-- Items are generated by JS; fallback shown for non-JS -->
+          <div class="card menu-item">
+            <div class="dish-thumb"
+              style="background-image:url('https://images.unsplash.com/photo-1551782450-a2132b4ba21d?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=9d9b8a5804f3c06a2e5f7a297cd2f9ea')">
+            </div>
+            <div class="dish-meta">
+              <h4>Classic Spiced Chicken</h4>
+              <p class="muted">Grilled chicken marinated in signature spices. Served with salad.</p>
+            </div>
+            <div class="price">PKR 690</div>
+          </div>
+
+          <!-- Additional items will be inserted by JS -->
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section id="gallery" class="fade-in" aria-labelledby="galleryTitle">
+        <div class="section-head">
+          <h2 id="galleryTitle">Gallery</h2>
+          <div class="muted">A peek into our kitchens and plates</div>
+        </div>
+
+        <div class="gallery-grid card" id="galleryGrid" style="padding:12px;">
+          <!-- images inserted by JS -->
+        </div>
+      </section>
+
+      <!-- Awards -->
+      <section id="awards" class="fade-in" aria-labelledby="awardsTitle">
+        <div class="section-head">
+          <h2 id="awardsTitle">Awards</h2>
+          <div class="muted">Recognition & accolades</div>
+        </div>
+
+        <div class="awards">
+          <div class="award">
+            <strong>National Taste Award 2024</strong>
+            <div class="small muted">Recognized for outstanding menu diversity</div>
+          </div>
+
+          <div class="award">
+            <strong>Top Catering Service 2023</strong>
+            <div class="small muted">For large event catering and consistent quality</div>
+          </div>
+
+          <div class="award">
+            <strong>Sustainability Star 2022</strong>
+            <div class="small muted">For sourcing and waste reduction initiatives</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catering -->
+      <section id="catering" class="fade-in" aria-labelledby="cateringTitle">
+        <div class="section-head">
+          <h2 id="cateringTitle">Catering</h2>
+          <div class="muted">Weddings, corporate events, private parties</div>
+        </div>
+
+        <div class="card">
+          <p class="muted">Our catering team offers custom menus, tasting sessions, and full event logistics. We can
+            serve from 20 guests up to 2,000. Use the form to request a quote.</p>
+
+          <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn" onclick="openOrderModal('catering')">Request Catering </button>
+            <button class="btn secondary" onclick="scrollToSection(event,'contact')">Contact Us</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- our special item -->
+      <section id="recipe" class="fade-in" aria-labelledby="recipeTitle">
+        <div class="section-head">
+          <h2 id="recipeTitle">Our Special Item</h2>
+          <div class="muted">Our most demanded and must-try dish!</div>
+        </div>
+
+        <div class="card" style="display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start">
+          <img src="https://www.cookwithkushi.com/wp-content/uploads/2023/02/tandoori_paneer_tikka_restaurant_style.jpg"
+            alt="recipe photo" style="width:100%;height:450px;object-fit:cover;border-radius:10px" />
+
+          <div>
+            <h3 style="margin-top:0">Paneer Tikka</h3>
+            <p class="muted">“Smoky, spicy, and perfectly grilled — Paneer Tikka bliss.
+              A bite of flavor that melts in your mouth.”</p>
+            <h4 style="margin-bottom:6px">A Smoky, Spicy Flavor Experience</h4>
+            <ul class="muted">
+              <li>Soft paneer, tandoori flavor, and a burst of spices in every bite.
+                Enjoy the true taste of authentic paneer tikka.</li>
+            </ul>
+
+            <h4>Method</h4>
+            <p class="muted">Paneer tikka is made by marinating paneer cubes in a mixture of yogurt, spices, and lemon
+              juice.
+              The marinated paneer is then threaded onto skewers, often with vegetables like capsicum and onion.
+              Finally, it is grilled, pan-fried, or air-fried until lightly charred and cooked through.</p>
+            <div style="margin-top:10px">
+              <button class="btn" onclick="openOrderModal()">Order This Dish</button>
+
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Contact -->
+      <section id="contact" class="fade-in" aria-labelledby="contactTitle">
+        <div class="section-head">
+          <h2 id="contactTitle">Contact Us</h2>
+          <div class="muted">Get in touch or find a branch</div>
+        </div>
+
+        <div class="card" style="display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start">
+          <div>
+            <form id="contactForm" onsubmit="submitContact(event)">
+              <div class="row">
+                <div class="col"><input type="text" id="cname" placeholder="Your name" required></div>
+                <div class="col"><input type="email" id="cemail" placeholder="Email" required></div>
+              </div>
+              <input type="text" id="subject" placeholder="Subject" required>
+              <textarea id="cmessage" placeholder="Message" required></textarea>
+              <div style="display:flex;gap:10px;align-items:center">
+                <button type="submit" class="btn">Send Message</button>
+                <div class="small muted">Or call: <strong>+92302 0214964</strong></div>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <h4 style="margin:0 0 8px 0">Find a branch</h4>
+            <p class="muted" style="margin:0 0 8px 0">Use our branch locator or request a call back. (Sample branches
+              shown.)</p>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="card small">
+                <strong>Karachi — Clifton</strong>
+                <div class="small muted">Clifton Block 5 • Open 4.00p.m–2.00a.m • Tel: +92 21 1234 5678</div>
+              </div>
+              <div class="card small">
+                <strong>Lahore — Gulberg</strong>
+                <div class="small muted">Main Boulevard • Open 09:30–22:30 • Tel:+92 42 9876 5432</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feedback -->
+      <section id="feedback" class="fade-in" aria-labelledby="feedbackTitle">
+        <div class="section-head">
+          <h2 id="feedbackTitle">Feedback</h2>
+          <div class="muted">Queries, suggestions or complaints</div>
+        </div>
+
+        <div class="card">
+          <form id="feedbackForm" onsubmit="submitFeedback(event)">
+            <div class="row">
+              <div class="col"><input type="text" id="fname" placeholder="Full name" required></div>
+              <div class="col"><input type="email" id="femail" placeholder="Email" required></div>
+            </div>
+
+            <select id="ftype" required>
+              <option value="">-- Type --</option>
+              <option value="query">Query</option>
+              <option value="suggestion">Suggestion</option>
+              <option value="complaint">Complaint</option>
+            </select>
+
+            <textarea id="fmessage" placeholder="Write your message" required></textarea>
+
+            <div style="display:flex;gap:12px;align-items:center">
+              <button type="submit" class="btn">Submit Feedback</button>
+              <!-- <div class="small muted">We'll respond within 48 hours.</div> -->
+              <div style="display:flex;gap:12px;align-items:center">
+                <!-- <a class="small muted" href="#privacy"
+                  onclick="alert(' We will respond within 48 hours.')"></a> -->
+              </div>
+          </form>
+        </div>
+      </section>
+
+      <footer>
+        <div class="small muted">© Vinegar Food Restaurant — JADONS Ltd. All rights reserved.</div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <a class="small muted" href="#privacy"
+            onclick="alert('Privacy policy : Your credentials and payments will be secured.')">Privacy</a>
+          <a class="small muted" href="#terms"
+            onclick="alert('Terms : You agree to use the website for lawful purposes only.')">Terms</a>
+        </div>
+      </footer>
+    </div><!-- wrap -->
+
+  </main>
+
+  <!-- Lightbox / Order modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document" aria-labelledby="orderTitle">
+      <button class="close" onclick="closeModal()" aria-label="Close modal">&times;</button>
+      <h3 id="orderTitle">Order/Contact </h3>
+      <p class="muted">Fill the details and our team will contact you — or request a catering quote.</p>
+
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <div class="row">
+          <div class="col"><input id="oName" type="text" placeholder="Your name" required></div>
+          <div class="col"><input id="oPhone" type="text" placeholder="Phone or WhatsApp" required></div>
+          
+        </div>
+
+        <input id="oEmail" type="email" placeholder="Email (optional)">
+        <select id="oType" required>
+          <option value="">DINNER</option>
+          <option value="order">HI-TEA</option>
+          <option value="catering">LUNCH</option>
+          <option value="event">BREAKFAST</option>
+        </select>
+
+        <textarea id="oDesc" placeholder="Order details or message" required></textarea>
+
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="btn" type="submit">Send Request</button>
+          <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightbox for gallery -->
+  <div id="lightboxBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal center" style="max-width:820px; padding:12px">
+      <button class="close" onclick="closeLightbox()" aria-label="Close image">&times;</button>
+      <img id="lightboxImage" src="" alt="" style="width:100%;border-radius:10px;object-fit:cover;" />
+      <div style="margin-top:8px" id="lightboxCaption" class="small muted"></div>
+    </div>
+  </div>
+
+  <script>
+    /***** Data: menu items and gallery images *****/
+    const menuItems = [
+      /* Regular */
+      { id: 1, category: 'regular', title: 'Classic Spiced Chicken', desc: 'Grilled chicken with signature spices', price: '690', img: 'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=9d9b8a5804f3c06a2e5f7a297cd2f9ea' },
+      { id: 2, category: 'regular', title: 'Beef Pepper Steak', desc: 'Pan-seared beef with pepper sauce', price: '950', img: 'https://embed.widencdn.net/img/beef/fvwns7doik/exact/beef-pepper-steak-horizontal.eps?keep=c&u=7fueml' },
+      { id: 3, category: 'regular', title: 'Vegetarian Platter', desc: 'Seasonal veggies with grain pilaf', price: '520', img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=13c3a8e4f6c9a1b1c4d0d8b6e8c6b6a2' },
+      { id: 4, category: 'regular', title: 'Butter Chicken', desc: 'Creamy tomato-based butter chicken', price: '820', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiJOLKIgAh-T960qU90g1dxSWzO1-oTm5JtA&s' },
+      { id: 5, category: 'regular', title: 'Mutton Karahi', desc: 'Traditional karahi with aromatic spices', price: '1100', img: 'https://www.chefadora.com/_next/image?url=https%3A%2F%2Fchefadora.b-cdn.net%2Fmedium_Lahori_Karahi_Mutton_Recipe_c10c98efba.jpg&w=3840&q=75' },
+
+
+
+      /* Lunch */
+      { id: 11, category: 'lunch', title: 'Grilled Fish Lunch Box', desc: 'Fish fillet with rice & salad', price: '760', img: 'https://images.unsplash.com/photo-1546069901-eacef0df6022?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=9d03ea9b2cf2e9f4d2b0fbdd7f5d8cf2' },
+      { id: 12, category: 'lunch', title: 'Chicken Biryani (Lunch Special)', desc: 'Aromatic Biryani ', price: '650', img: 'https://www.pavaniskitchen.com/wp-content/uploads/2021/02/chbiryani.jpg' },
+      { id: 13, category: 'lunch', title: 'Paneer Tikka ', desc: 'Marinated paneer with naan & chutney', price: '540', img: 'https://www.cookwithkushi.com/wp-content/uploads/2023/02/tandoori_paneer_tikka_restaurant_style.jpg' },
+
+      /* Snacks */
+      { id: 21, category: 'snacks', title: 'Pizza Fries', desc: 'Crispy Fries under cheesy pizza magic', price: '220', img: 'https://i.pinimg.com/736x/81/b9/6f/81b96fc1dfe20390a0e06fb484ea7c7f.jpg' },
+      { id: 22, category: 'snacks', title: 'Spring Rolls', desc: 'Vegetable spring rolls with dip', price: '300', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQN9fBruy0icMhVb1eTIZOH2ZYz211bCs-l-Q&s' },
+      { id: 23, category: 'snacks', title: 'Chicken Wings', desc: 'Spicy glazed wings', price: '480', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmqzRlyRuw42AF8XriWHQK80X9bqMQugZKxQ&s' },
+
+      /* Dessert */
+      { id: 31, category: 'dessert', title: 'Classic Gulab Jamun', desc: 'Soft, syrupy sweet dumplings', price: '180', img: 'https://florahut.com/cdn/shop/files/S1_52c73ab4-50ef-41ae-8372-b793db94f2a0.jpg?v=1718698392' },
+      { id: 32, category: 'dessert', title: 'Chocolate Lava Cake', desc: 'Warm cake with molten center', price: '240', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMnD42HEIlbt69ZRBXGKLZhH9fZNX7Zf4TcA&s' },
+
+      /* Beverages */
+      { id: 41, category: 'beverages', title: 'Hot Choclate', desc: 'Catching feelings… and whipped cream', price: '180', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpA4TWrtFWR7OQzWbw0xu9gnO2igHzOpIgog&s' },
+      { id: 42, category: 'beverages', title: 'Ultimate Chicken Soup', desc: 'The ultimate comfort in every slurp.', price: '160', img: 'https://downshiftology.com/wp-content/uploads/2023/10/Chicken-Soup-main-2-500x500.jpg' }
+    ];
+
+    const galleryImages = [
+      { src: 'https://s.hdnux.com/photos/01/14/50/44/20089130/4/1920x0.jpg' },
+      { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdlZtEz5o8h2hzt0Q4qmGjAomynhdakAbn3tBWuDMw3tR_Pee24zCcIK0R6_DO5ysVeYM&usqp=CAU' },
+      { src: 'https://www.cookwithkushi.com/wp-content/uploads/2023/02/tandoori_paneer_tikka_restaurant_style.jpg' },
+      { src: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=13c3a8e4f6c9a1b1c4d0d8b6e8c6b6a2' },
+      { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMnD42HEIlbt69ZRBXGKLZhH9fZNX7Zf4TcA&s' },
+      { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpA4TWrtFWR7OQzWbw0xu9gnO2igHzOpIgog&s' },
+      { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiJOLKIgAh-T960qU90g1dxSWzO1-oTm5JtA&s' },
+      { src: 'https://www.chefadora.com/_next/image?url=https%3A%2F%2Fchefadora.b-cdn.net%2Fmedium_Lahori_Karahi_Mutton_Recipe_c10c98efba.jpg&w=3840&q=75' }
+    ];
+
+    /***** DOM helpers & rendering *****/
+    const menuGrid = document.getElementById('menuGrid');
+    const galleryGrid = document.getElementById('galleryGrid');
+
+    function renderMenu(items) {
+      menuGrid.innerHTML = '';
+      items.forEach(it => {
+        const div = document.createElement('div');
+        div.className = 'card menu-item';
+        div.innerHTML = `
+          <div class="dish-thumb" style="background-image:url('${it.img}')"></div>
+          <div class="dish-meta">
+            <h4>${escapeHtml(it.title)}</h4>
+            <p class="muted">${escapeHtml(it.desc)}</p>
+          </div>
+          <div class="price">PKR ${escapeHtml(it.price)}</div>
+        `;
+        div.addEventListener('click', () => openOrderModal('order', it));
+        menuGrid.appendChild(div);
+      });
+    }
+
+    function renderGallery(gimgs) {
+      galleryGrid.innerHTML = '';
+      gimgs.forEach((g, idx) => {
+        const img = document.createElement('img');
+        img.src = g.src;
+        img.alt = g.caption || 'gallery image';
+        img.loading = 'lazy';
+        img.tabIndex = 0;
+
+        // ⭐ Add width here
+        img.style.width = "230px"; // change size as needed (px, %, etc.)
+
+        img.addEventListener('click', () => openLightbox(g));
+        img.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') openLightbox(g);
+        });
+
+        galleryGrid.appendChild(img);
+      });
+    }
+
+
+    function filterMenu(cat) {
+      if (cat === 'all') {
+        renderMenu(menuItems);
+      } else {
+        renderMenu(menuItems.filter(m => m.category === cat));
+      }
+      // scroll into view
+      const el = document.getElementById('menu');
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* Quick HTML escape */
+    function escapeHtml(t) { return ('' + t).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m] }) }
+
+    /* initial render */
+    renderMenu(menuItems.slice(0, 6)); // show first 6 by default
+    renderGallery(galleryImages);
+
+    /***** scrolling nav active state & reveal *****/
+    const navLinks = document.querySelectorAll('.navlink');
+    const sections = Array.from(document.querySelectorAll('main section, main > section'));
+
+    function scrollToSection(e, id) {
+      if (e) e.preventDefault();
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Intersection Observer for sections
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          // activate nav
+          const id = entry.target.id;
+          navLinks.forEach(a => {
+            const href = a.getAttribute('href') || '';
+            if (href.includes('#' + id)) a.classList.add('active'); else a.classList.remove('active');
+          });
+        }
+      });
+    }, {
+      root: null, threshold: 0.2
+    });
+
+    document.querySelectorAll('section').forEach(s => io.observe(s));
+
+    /***** Modals: open/close *****/
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const lightboxBackdrop = document.getElementById('lightboxBackdrop');
+
+    function openOrderModal(type = 'order', item = null) {
+      document.getElementById('oType').value = type === 'catering' ? 'catering' : 'order';
+      if (item) {
+        document.getElementById('oDesc').value = `I'd like to order: ${item.title} — PKR ${item.price}`;
+        document.getElementById('oName').focus();
+      } else {
+        document.getElementById('oDesc').value = '';
+      }
+      modalBackdrop.style.display = 'flex';
+      modalBackdrop.setAttribute('aria-hidden', 'false');
+      trapFocus(modalBackdrop);
+    }
+    function closeModal() {
+      modalBackdrop.style.display = 'none';
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    function openLightbox(g) {
+      document.getElementById('lightboxImage').src = g.src;
+      document.getElementById('lightboxCaption').textContent = g.caption || '';
+      lightboxBackdrop.style.display = 'flex';
+      lightboxBackdrop.setAttribute('aria-hidden', 'false');
+      trapFocus(lightboxBackdrop);
+    }
+    function closeLightbox() {
+      lightboxBackdrop.style.display = 'none';
+      lightboxBackdrop.setAttribute('aria-hidden', 'true');
+      document.getElementById('lightboxImage').src = '';
+    }
+
+    // close on backdrop click
+    [modalBackdrop, lightboxBackdrop].forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e.target === el) { el.style.display = 'none'; el.setAttribute('aria-hidden', 'true'); }
+      });
+    });
+
+    // ESC to close
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (modalBackdrop.style.display === 'flex') closeModal();
+        if (lightboxBackdrop.style.display === 'flex') closeLightbox();
+      }
+    });
+
+    /***** forms: local handling (demo) *****/
+    function submitOrder(e) {
+      e.preventDefault();
+      // gather values
+      const data = {
+        name: document.getElementById('oName').value.trim(),
+        phone: document.getElementById('oPhone').value.trim(),
+        email: document.getElementById('oEmail').value.trim(),
+        type: document.getElementById('oType').value,
+        desc: document.getElementById('oDesc').value.trim()
+      };
+      if (!data.name || !data.phone || !data.type || !data.desc) {
+        alert('Please fill required fields.');
+        return;
+      }
+      // demo: show message
+      closeModal();
+      alert('Thanks ' + data.name + '! Your request has been received. Our team will contact you shortly.');
+      // In production, send to server via fetch/AJAX here.
+      document.getElementById('orderForm').reset();
+    }
+
+    function submitContact(e) {
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const email = document.getElementById('cemail').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('cmessage').value.trim();
+      if (!name || !email || !subject || !message) { alert('Please fill all fields.'); return; }
+      alert('Thanks ' + name + '! Your message has been sent.');
+      document.getElementById('contactForm').reset();
+    }
+
+    function submitFeedback(e) {
+      e.preventDefault();
+      const name = document.getElementById('fname').value.trim();
+      const email = document.getElementById('femail').value.trim();
+      const type = document.getElementById('ftype').value;
+
+      const message = document.getElementById('fmessage').value.trim();
+      if (!name || !email || !type || !message) { alert('Please complete the feedback form.'); return; }
+      alert('Thank you for your feedback, ' + name);
+      document.getElementById('feedbackForm').reset();
+    }
+
+    function copyRecipe() {
+      const text = `Vinegar-Glazed Salmon Recipe: Marinate salmon in dark vinegar, honey, soy, garlic. Pan-sear 3-4 min each side. Glaze with reduced sauce. Serve with charred veg.`;
+      navigator.clipboard?.writeText(text).then(() => alert('Recipe copied to clipboard!'), () => alert('Copy failed — select and copy manually.'));
+    }
+
+    /* simple focus trap for modal (basic) */
+    function trapFocus(container) {
+      const focusable = container.querySelectorAll('a[href], button, input, textarea, select, [tabindex]:not([tabindex="-1"])');
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      first.focus();
+      function keyHandler(e) {
+        if (e.key === 'Tab') {
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
+      container.addEventListener('keydown', keyHandler);
+      // remove listener when hidden
+      const obs = new MutationObserver(() => { if (container.style.display === 'none') { container.removeEventListener('keydown', keyHandler); obs.disconnect(); } });
+      obs.observe(container, { attributes: true, attributeFilter: ['style'] });
+    }
+
+    /***** small UX: animate nav active on click *****/
+    document.querySelectorAll('.navlink').forEach(a => {
+      a.addEventListener('click', (e) => {
+        document.querySelectorAll('.navlink').forEach(n => n.classList.remove('active'));
+        a.classList.add('active');
+      });
+    });
+
+    /***** reveal animation for elements with .fade-in *****/
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.fade-in').forEach(el => setTimeout(() => el.classList.add('in-view'), 100));
+    });
+
+    /***** simple accessibility: skip to content via logo link focus handled above *****/
+
+    /***** optional: resize handler to adjust layout *****/
+    window.addEventListener('resize', () => { /* placeholder if we want to update things on resize */ });
+
+  </script>
+</body>
+
+</html>
